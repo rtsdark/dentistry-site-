@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Beenu Singh - Dental Surgeon & Medical Officer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary: #006064;
+            --primary-light: #00838f;
+            --primary-accent: #00bcd4;
+            --secondary: #0d47a1;
+            --bg-light: #f0f9f9;
+            --bg-cyan: #e0f7f7;
+            --white: #ffffff;
+            --text-dark: #1a1a2e;
+            --text-mid: #4a5568;
+            --text-light: #718096;
+            --danger: #c62828;
+            --warning: #f9a825;
+            --success: #2e7d32;
+            --info: #1976d2;
+            --grad-primary: linear-gradient(135deg, #006064 0%, #00838f 50%, #00bcd4 100%);
+            --grad-secondary: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+            --shadow-sm: 0 4px 15px rgba(0,96,100,0.08);
+            --shadow-md: 0 10px 40px rgba(0,96,100,0.12);
+            --shadow-lg: 0 20px 60px rgba(0,96,100,0.15);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-dark); overflow-x: hidden; line-height: 1.6; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-cyan); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        /* NAVIGATION */
+        .nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition); background: rgba(255,255,255,0.0); backdrop-filter: blur(0px);
+        }
+        .nav.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); box-shadow: var(--shadow-sm); padding: 0.8rem 5%; }
+        .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 0.6rem; }
+        .nav-logo svg { width: 32px; height: 32px; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.95rem; transition: var(--transition); position: relative; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* HERO */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--bg-light); }
+        .hero-grid-bg {
+            position: absolute; inset: 0; z-index: 1;
+            background-image: linear-gradient(rgba(0,96,100,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,96,100,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(800px) rotateX(55deg) scale(1.5);
+            animation: gridScroll 25s linear infinite;
+        }
+        @keyframes gridScroll { 0% { transform: perspective(800px) rotateX(55deg) scale(1.5) translateY(0); } 100% { transform: perspective(800px) rotateX(55deg) scale(1.5) translateY(60px); } }
+
+        .hero-content { position: relative; z-index: 10; max-width: 1300px; width: 100%; margin: 0 auto; padding: 0 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .hero-badge { display: inline-block; background: var(--grad-primary); color: var(--white); padding: 0.6rem 1.4rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; box-shadow: var(--shadow-md); }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: 4.2rem; font-weight: 800; line-height: 1.1; color: var(--text-dark); margin-bottom: 1rem; }
+        .hero-title span { background: var(--grad-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle { font-size: 1.25rem; color: var(--text-mid); margin-bottom: 2rem; line-height: 1.7; }
+        .hero-creds { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2.5rem; }
+        .cred-item { display: flex; align-items: center; gap: 0.8rem; font-size: 1rem; color: var(--text-mid); }
+        .cred-item svg { width: 22px; height: 22px; color: var(--primary); flex-shrink: 0; }
+        .hero-buttons { display: flex; gap: 1rem; }
+        .btn { padding: 1rem 2.5rem; border-radius: 50px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; border: none; font-family: 'Inter', sans-serif; }
+        .btn-primary { background: var(--grad-primary); color: var(--white); box-shadow: var(--shadow-md); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .btn-secondary { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-secondary:hover { background: var(--primary); color: var(--white); }
+
+        /* HERO IMAGE - CSS DOCTOR AVATAR */
+        .hero-image { display: flex; justify-content: center; align-items: center; perspective: 1000px; }
+        .hero-image-inner { position: relative; width: 420px; height: 520px; transform-style: preserve-3d; animation: heroFloat 6s ease-in-out infinite; }
+        @keyframes heroFloat { 0%, 100% { transform: translateY(0) rotateY(0deg); } 50% { transform: translateY(-15px) rotateY(3deg); } }
+        .profile-frame { position: absolute; inset: 0; border-radius: 30px; background: var(--grad-primary); transform: translateZ(-40px) rotateY(-8deg); box-shadow: var(--shadow-lg); }
+        .profile-image-container { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; transform: translateZ(40px) rotateY(8deg); box-shadow: var(--shadow-lg); background: var(--white); border: 5px solid var(--white); }
+        .profile-badge-bottom { position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%) translateZ(80px); background: var(--white); padding: 1.2rem 2.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); text-align: center; z-index: 20; border: 2px solid var(--bg-cyan); }
+        .profile-badge-bottom h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--primary); margin-bottom: 0.2rem; }
+        .profile-badge-bottom p { font-size: 0.9rem; color: var(--text-light); }
+        .floating-icon { position: absolute; width: 55px; height: 55px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); animation: floatIcon 7s ease-in-out infinite; }
+        .floating-icon:nth-child(1) { top: 8%; left: -12%; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { top: 55%; right: -12%; animation-delay: 2.5s; }
+        .floating-icon:nth-child(3) { bottom: 8%; left: 0%; animation-delay: 5s; }
+        .floating-icon svg { width: 26px; height: 26px; color: var(--primary); }
+        @keyframes floatIcon { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-25px) rotate(180deg); } }
+        .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--primary); font-size: 0.85rem; font-weight: 500; animation: bounce 2.5s infinite; z-index: 10; }
+        .scroll-indicator svg { width: 24px; height: 24px; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); } 40% { transform: translateX(-50%) translateY(-12px); } 60% { transform: translateX(-50%) translateY(-6px); } }
+
+        /* SECTIONS */
+        .section { position: relative; padding: 7rem 5%; max-width: 1300px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-label { display: inline-block; background: var(--bg-cyan); color: var(--primary); padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem; }
+        .section-desc { font-size: 1.15rem; color: var(--text-mid); max-width: 650px; margin: 0 auto; line-height: 1.7; }
+
+        /* TOOTH ANATOMY INFOGRAPHIC */
+        .teeth-section { background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-cyan) 100%); }
+        .tooth-anatomy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .tooth-infographic { position: relative; width: 100%; max-width: 550px; aspect-ratio: 1; margin: 0 auto; }
+        .tooth-svg { width: 100%; height: 100%; }
+        .anatomy-label { position: absolute; background: var(--white); padding: 0.6rem 1rem; border-radius: 10px; box-shadow: var(--shadow-md); font-size: 0.9rem; font-weight: 700; color: var(--primary); border-left: 4px solid var(--primary); transition: var(--transition); cursor: pointer; z-index: 10; }
+        .anatomy-label:hover { transform: scale(1.08) translateX(-5px); box-shadow: var(--shadow-lg); }
+        .anatomy-label .label-desc { font-size: 0.78rem; font-weight: 400; color: var(--text-light); margin-top: 0.2rem; }
+        .tooth-info h3 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1.2rem; color: var(--primary); }
+        .tooth-info p { color: var(--text-mid); line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.05rem; }
+        .did-you-know { background: var(--white); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 2px solid var(--bg-cyan); }
+        .did-you-know h4 { color: var(--primary); margin-bottom: 0.8rem; font-size: 1.1rem; }
+        .did-you-know p { color: var(--text-mid); font-size: 0.95rem; margin: 0; }
+        .tooth-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+        .fact-card { background: var(--white); padding: 2.2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: var(--transition); position: relative; overflow: hidden; border: 2px solid transparent; }
+        .fact-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--grad-primary); }
+        .fact-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--primary-accent); }
+        .fact-icon { width: 55px; height: 55px; background: var(--bg-cyan); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; color: var(--primary); transition: var(--transition); }
+        .fact-card:hover .fact-icon { background: var(--primary); color: var(--white); transform: scale(1.1); }
+        .fact-card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        .fact-card p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; }
+
+        /* INFECTIONS INFOGRAPHIC */
+        .infections-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        .infection-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); position: relative; border: 2px solid transparent; }
+        .infection-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: var(--shadow-lg); border-color: var(--primary-accent); }
+        .infection-visual { height: 220px; background: var(--bg-cyan); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .infection-visual svg { width: 140px; height: 140px; transition: var(--transition); }
+        .infection-card:hover .infection-visual svg { transform: scale(1.15); }
+        .severity-dot { position: absolute; top: 1.2rem; right: 1.2rem; width: 14px; height: 14px; border-radius: 50%; }
+        .severity-dot.mild { background: var(--success); box-shadow: 0 0 12px var(--success); }
+        .severity-dot.moderate { background: var(--warning); box-shadow: 0 0 12px var(--warning); }
+        .severity-dot.severe { background: var(--danger); box-shadow: 0 0 12px var(--danger); }
+        .infection-content { padding: 1.8rem; }
+        .infection-content h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        .infection-content p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+        .infection-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+        .tag { background: var(--bg-cyan); color: var(--primary); padding: 0.4rem 0.9rem; border-radius: 50px; font-size: 0.78rem; font-weight: 600; transition: var(--transition); }
+        .infection-card:hover .tag { background: var(--primary); color: var(--white); }
+
+        /* CAVITIES PROGRESSION */
+        .cavities-section { background: linear-gradient(180deg, var(--bg-cyan) 0%, var(--bg-light) 100%); }
+        .cavity-timeline { display: flex; gap: 1.5rem; align-items: stretch; margin-top: 3rem; position: relative; }
+        .cavity-timeline::before { content: ''; position: absolute; top: 40px; left: 5%; right: 5%; height: 3px; background: linear-gradient(90deg, var(--success), var(--warning), var(--danger), #8e24aa); border-radius: 3px; z-index: 0; }
+        .cavity-stage { flex: 1; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); position: relative; z-index: 1; border: 2px solid transparent; }
+        .cavity-stage:hover { transform: translateY(-12px); box-shadow: var(--shadow-lg); border-color: var(--primary-accent); }
+        .cavity-stage-header { padding: 1.5rem; text-align: center; color: var(--white); position: relative; overflow: hidden; }
+        .cavity-stage:nth-child(1) .cavity-stage-header { background: linear-gradient(135deg, #66bb6a, #43a047); }
+        .cavity-stage:nth-child(2) .cavity-stage-header { background: linear-gradient(135deg, #ffa726, #fb8c00); }
+        .cavity-stage:nth-child(3) .cavity-stage-header { background: linear-gradient(135deg, #ef5350, #e53935); }
+        .cavity-stage:nth-child(4) .cavity-stage-header { background: linear-gradient(135deg, #ab47bc, #8e24aa); }
+        .cavity-stage-header h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+        .cavity-stage-header p { font-size: 0.85rem; opacity: 0.9; }
+        .cavity-visual { padding: 2rem; display: flex; justify-content: center; align-items: center; min-height: 200px; }
+        .cavity-visual svg { width: 100%; max-width: 180px; height: auto; }
+        .cavity-info { padding: 0 2rem 2rem; }
+        .cavity-info p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 1rem; }
+        .treatment-box { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--primary); font-weight: 700; background: var(--bg-cyan); padding: 0.6rem 1rem; border-radius: 10px; }
+        .treatment-box svg { width: 18px; height: 18px; }
+
+        /* PROCEDURES */
+        .procedures-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .procedure-box { background: var(--white); border-radius: var(--radius); padding: 2.5rem; box-shadow: var(--shadow-sm); cursor: pointer; transition: var(--transition); position: relative; overflow: hidden; border: 2px solid transparent; transform-style: preserve-3d; }
+        .procedure-box:hover { transform: translateY(-10px) rotateX(5deg) rotateY(-5deg); box-shadow: var(--shadow-lg); border-color: var(--primary-accent); }
+        .procedure-box::after { content: ''; position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(0,188,212,0.08) 0%, transparent 70%); opacity: 0; transition: var(--transition); }
+        .procedure-box:hover::after { opacity: 1; }
+        .procedure-box > * { position: relative; z-index: 1; }
+        .procedure-icon { width: 70px; height: 70px; background: var(--bg-cyan); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; transition: var(--transition); }
+        .procedure-box:hover .procedure-icon { background: var(--primary); transform: scale(1.15) rotate(5deg); }
+        .procedure-icon svg { width: 32px; height: 32px; color: var(--primary); transition: var(--transition); }
+        .procedure-box:hover .procedure-icon svg { color: var(--white); }
+        .procedure-box h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--text-dark); transition: var(--transition); }
+        .procedure-box p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 1.5rem; }
+        .procedure-cta { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--primary); font-weight: 700; font-size: 0.9rem; transition: var(--transition); }
+        .procedure-box:hover .procedure-cta { gap: 1.2rem; letter-spacing: 0.5px; }
+
+        /* MODAL */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal { background: var(--white); border-radius: var(--radius); max-width: 850px; width: 92%; max-height: 92vh; overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,0.25); transform: scale(0.9) translateY(30px); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+        .modal-header { padding: 2rem; border-bottom: 2px solid var(--bg-cyan); display: flex; justify-content: space-between; align-items: center; background: var(--bg-cyan); border-radius: var(--radius) var(--radius) 0 0; }
+        .modal-header h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--primary); }
+        .modal-close { background: none; border: none; cursor: pointer; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition); color: var(--primary); }
+        .modal-close:hover { background: rgba(0,96,100,0.1); transform: rotate(90deg); }
+        .modal-body { padding: 2rem; }
+        .modal-section { margin-bottom: 2.5rem; }
+        .modal-section h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+        .modal-section p { font-size: 0.98rem; color: var(--text-mid); line-height: 1.7; }
+        .modal-steps { display: flex; flex-direction: column; gap: 1.2rem; }
+        .modal-step { display: flex; gap: 1rem; align-items: flex-start; }
+        .step-number { width: 36px; height: 36px; background: var(--grad-primary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; flex-shrink: 0; }
+        .step-content h4 { font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--text-dark); }
+        .step-content p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.5; }
+        .modal-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .meta-card { background: var(--bg-cyan); padding: 1.2rem; border-radius: var(--radius-sm); text-align: center; transition: var(--transition); }
+        .meta-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+        .meta-card .meta-label { font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 1px; }
+        .meta-card .meta-value { font-weight: 700; color: var(--primary); font-size: 1rem; }
+        .appointment-form-box { background: var(--bg-cyan); padding: 2.2rem; border-radius: var(--radius-sm); margin-top: 2rem; }
+        .appointment-form-box h3 { font-size: 1.25rem; color: var(--primary); margin-bottom: 1.5rem; text-align: center; font-family: 'Playfair Display', serif; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
+        .form-group input, .form-group select, .form-group textarea { padding: 0.9rem 1rem; border: 2px solid rgba(0,96,100,0.1); border-radius: var(--radius-sm); font-family: 'Inter', sans-serif; font-size: 0.92rem; transition: var(--transition); background: var(--white); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(0,96,100,0.08); }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .timing-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 0.5rem; }
+        .timing-slot { padding: 0.7rem; border: 2px solid rgba(0,96,100,0.1); border-radius: 10px; text-align: center; cursor: pointer; font-size: 0.85rem; transition: var(--transition); background: var(--white); color: var(--text-dark); font-weight: 500; }
+        .timing-slot:hover, .timing-slot.active { border-color: var(--primary); background: var(--primary); color: var(--white); box-shadow: var(--shadow-sm); }
+        .submit-btn { width: 100%; padding: 1.1rem; background: var(--grad-primary); color: var(--white); border: none; border-radius: var(--radius-sm); font-weight: 700; font-size: 1.05rem; cursor: pointer; margin-top: 1.5rem; transition: var(--transition); font-family: 'Inter', sans-serif; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+        /* FOOTER */
+        .footer { background: var(--primary); color: var(--white); padding: 4rem 5%; text-align: center; }
+        .footer h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 0.8rem; }
+        .footer > p { opacity: 0.85; margin-bottom: 2rem; font-size: 1rem; }
+        .footer-contact { display: flex; justify-content: center; gap: 3rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .footer-contact-item { display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem; opacity: 0.9; }
+        .footer-contact-item svg { width: 20px; height: 20px; opacity: 0.8; }
+        .footer-copyright { font-size: 0.85rem; opacity: 0.6; margin-top: 2rem; }
+
+        /* PARTICLES */
+        .particle { position: absolute; opacity: 0.12; pointer-events: none; }
+        .particle svg { width: 100%; height: 100%; fill: var(--primary); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+            .hero-text { order: 2; }
+            .hero-image { order: 1; }
+            .hero-creds { align-items: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-title { font-size: 3rem; }
+            .tooth-anatomy-grid { grid-template-columns: 1fr; }
+            .infections-grid { grid-template-columns: repeat(2, 1fr); }
+            .cavity-timeline { flex-wrap: wrap; }
+            .cavity-timeline::before { display: none; }
+            .cavity-stage { min-width: calc(50% - 1rem); }
+            .procedures-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav { padding: 1rem; }
+            .nav-links { display: none; }
+            .section { padding: 4rem 1.5rem; }
+            .hero-title { font-size: 2.5rem; }
+            .hero-image-inner { width: 300px; height: 380px; }
+            .section-title { font-size: 2.2rem; }
+            .infections-grid { grid-template-columns: 1fr; }
+            .cavity-stage { min-width: 100%; }
+            .procedures-grid { grid-template-columns: 1fr; }
+            .tooth-facts { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .timing-slots { grid-template-columns: repeat(2, 1fr); }
+            .modal-meta { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav" id="navbar">
+        <div class="nav-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C8.5 2 6 4.5 6 7c0 2 1 3 2 4s2 2 2 4c0 2 1 3 2 3s2-1 2-3c0-2 1-3 2-4s2-2 2-4c0-2.5-2.5-5-6-5z"/>
+            </svg>
+            Dr. Beenu Singh
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#teeth">About Teeth</a></li>
+            <li><a href="#infections">Infections</a></li>
+            <li><a href="#cavities">Cavities</a></li>
+            <li><a href="#procedures">Procedures</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-grid-bg"></div>
+        <div id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">Dental Surgeon & Medical Officer</div>
+                <h1 class="hero-title">Dr. <span>Beenu Singh</span></h1>
+                <p class="hero-subtitle">Providing compassionate dental care and oral health education to rural communities in India through expertise, innovation, and dedication.</p>
+                <div class="hero-creds">
+                    <div class="cred-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        <span><strong>MDS</strong> - AIIMS Delhi</span>
+                    </div>
+                    <div class="cred-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        <span><strong>BDS</strong> - KGMC Lucknow</span>
+                    </div>
+                    <div class="cred-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg>
+                        <span>Medical Officer at <strong>CHC Bilariyaganj</strong></span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#procedures" class="btn btn-primary">Book Appointment</a>
+                    <a href="#teeth" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-inner">
+                    <div class="profile-frame"></div>
+                    <div class="profile-image-container">
+                        <!-- PROFESSIONAL CSS/SVG AVATAR - NO EXTERNAL IMAGE NEEDED -->
+                        <svg viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+                            <defs>
+                                <linearGradient id="coatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ffffff"/>
+                                    <stop offset="100%" style="stop-color:#f5f9f9"/>
+                                </linearGradient>
+                                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ffe0b2"/>
+                                    <stop offset="100%" style="stop-color:#ffcc80"/>
+                                </linearGradient>
+                                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#2c1810"/>
+                                    <stop offset="100%" style="stop-color:#1a0f0a"/>
+                                </linearGradient>
+                                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#e0f7f7"/>
+                                    <stop offset="100%" style="stop-color:#b2ebf2"/>
+                                </linearGradient>
+                                <clipPath id="circleClip">
+                                    <circle cx="210" cy="200" r="110"/>
+                                </clipPath>
+                                <filter id="softShadow">
+                                    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="rgba(0,0,0,0.08)"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Background -->
+                            <rect width="420" height="520" fill="url(#bgGrad)"/>
+
+                            <!-- Medical cross pattern -->
+                            <g opacity="0.06" fill="var(--primary)">
+                                <rect x="40" y="40" width="30" height="8" rx="2"/>
+                                <rect x="51" y="29" width="8" height="30" rx="2"/>
+                                <rect x="350" y="60" width="30" height="8" rx="2"/>
+                                <rect x="361" y="49" width="8" height="30" rx="2"/>
+                                <rect x="60" y="450" width="30" height="8" rx="2"/>
+                                <rect x="71" y="439" width="8" height="30" rx="2"/>
+                                <rect x="330" y="440" width="30" height="8" rx="2"/>
+                                <rect x="341" y="429" width="8" height="30" rx="2"/>
+                            </g>
+
+                            <!-- Decorative circles -->
+                            <circle cx="60" cy="150" r="40" fill="rgba(0,96,100,0.04)"/>
+                            <circle cx="360" cy="380" r="60" fill="rgba(0,96,100,0.04)"/>
+                            <circle cx="80" cy="350" r="25" fill="rgba(0,96,100,0.03)"/>
+                            <circle cx="340" cy="120" r="35" fill="rgba(0,96,100,0.03)"/>
+
+                            <!-- Doctor Body / Coat -->
+                            <ellipse cx="210" cy="400" rx="160" ry="190" fill="url(#coatGrad)" filter="url(#softShadow)"/>
+                            <ellipse cx="210" cy="400" rx="145" ry="175" fill="white"/>
+
+                            <!-- Stethoscope -->
+                            <path d="M100 380 Q100 300 140 280" fill="none" stroke="#37474f" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M320 380 Q320 300 280 280" fill="none" stroke="#37474f" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="140" cy="280" r="12" fill="#cfd8dc" stroke="#37474f" stroke-width="3"/>
+                            <circle cx="280" cy="280" r="12" fill="#cfd8dc" stroke="#37474f" stroke-width="3"/>
+                            <path d="M140 280 Q210 330 280 280" fill="none" stroke="#37474f" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="210" cy="315" r="8" fill="#cfd8dc" stroke="#37474f" stroke-width="2"/>
+
+                            <!-- Neck -->
+                            <rect x="175" y="270" width="70" height="40" fill="url(#skinGrad)" rx="10"/>
+                            <ellipse cx="210" cy="290" rx="35" ry="8" fill="rgba(0,0,0,0.05)"/>
+
+                            <!-- Head -->
+                            <ellipse cx="210" cy="190" rx="100" ry="110" fill="url(#skinGrad)" filter="url(#softShadow)"/>
+
+                            <!-- Face shape refinement -->
+                            <ellipse cx="210" cy="185" rx="95" ry="100" fill="url(#skinGrad)"/>
+
+                            <!-- Hair -->
+                            <ellipse cx="210" cy="120" rx="105" ry="70" fill="url(#hairGrad)"/>
+                            <ellipse cx="210" cy="105" rx="95" ry="55" fill="url(#hairGrad)"/>
+                            <!-- Hair side strands -->
+                            <ellipse cx="130" cy="170" rx="25" ry="40" fill="url(#hairGrad)"/>
+                            <ellipse cx="290" cy="170" rx="25" ry="40" fill="url(#hairGrad)"/>
+                            <!-- Hair shine -->
+                            <ellipse cx="180" cy="95" rx="40" ry="15" fill="rgba(255,255,255,0.08)" transform="rotate(-15 180 95)"/>
+
+                            <!-- Eyebrows -->
+                            <path d="M155 165 Q175 155 195 165" fill="none" stroke="url(#hairGrad)" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M225 165 Q245 155 265 165" fill="none" stroke="url(#hairGrad)" stroke-width="4" stroke-linecap="round"/>
+
+                            <!-- Eyes -->
+                            <ellipse cx="175" cy="185" rx="16" ry="10" fill="white"/>
+                            <ellipse cx="245" cy="185" rx="16" ry="10" fill="white"/>
+                            <ellipse cx="175" cy="185" rx="10" ry="6" fill="#4a3728"/>
+                            <ellipse cx="245" cy="185" rx="10" ry="6" fill="#4a3728"/>
+                            <circle cx="177" cy="184" r="3" fill="white"/>
+                            <circle cx="247" cy="184" r="3" fill="white"/>
+                            <!-- Eyelashes -->
+                            <path d="M155 182 Q165 175 180 178" fill="none" stroke="#2c1810" stroke-width="1.5"/>
+                            <path d="M225 182 Q235 175 250 178" fill="none" stroke="#2c1810" stroke-width="1.5"/>
+
+                            <!-- Nose -->
+                            <path d="M205 195 Q210 215 205 225" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M198 222 Q210 228 222 222" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Nose highlight -->
+                            <path d="M206 196 Q210 212 206 220" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Smile -->
+                            <path d="M185 240 Q210 260 235 240" fill="none" stroke="#c07a5a" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M190 243 Q210 255 230 243" fill="none" stroke="rgba(192,122,90,0.3)" stroke-width="1" stroke-linecap="round"/>
+                            <!-- Smile dimples -->
+                            <path d="M178 238 Q182 242 180 246" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M242 238 Q238 242 240 246" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="1.5" stroke-linecap="round"/>
+
+                            <!-- Cheeks blush -->
+                            <ellipse cx="150" cy="210" rx="20" ry="12" fill="rgba(255,138,128,0.1)"/>
+                            <ellipse cx="270" cy="210" rx="20" ry="12" fill="rgba(255,138,128,0.1)"/>
+
+                            <!-- Ears -->
+                            <ellipse cx="115" cy="190" rx="12" ry="20" fill="url(#skinGrad)"/>
+                            <ellipse cx="305" cy="190" rx="12" ry="20" fill="url(#skinGrad)"/>
+                            <ellipse cx="115" cy="190" rx="6" ry="12" fill="rgba(0,0,0,0.04)"/>
+                            <ellipse cx="305" cy="190" rx="6" ry="12" fill="rgba(0,0,0,0.04)"/>
+
+                            <!-- Name badge on coat -->
+                            <rect x="180" y="340" width="60" height="30" rx="6" fill="white" stroke="var(--primary)" stroke-width="2" filter="url(#softShadow)"/>
+                            <rect x="185" y="345" width="50" height="20" rx="3" fill="var(--bg-cyan)"/>
+                            <text x="210" y="359" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="var(--primary)">Dr. BS</text>
+                            <circle cx="210" cy="395" r="12" fill="var(--primary)" opacity="0.1"/>
+                            <path d="M204 395 L210 401 L218 391" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- Text overlay at bottom -->
+                            <text x="210" y="480" text-anchor="middle" font-family="'Playfair Display', serif" font-size="28" font-weight="700" fill="var(--primary)">Dr. Beenu Singh</text>
+                            <text x="210" y="500" text-anchor="middle" font-family="Inter" font-size="14" font-weight="500" fill="var(--primary-light)" letter-spacing="3">DENTAL SURGEON</text>
+                        </svg>
+                    </div>
+                    <div class="profile-badge-bottom">
+                        <h3>Dr. Beenu Singh</h3>
+                        <p>Dental Surgeon</p>
+                    </div>
+                    <div class="floating-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2C8.5 2 6 4.5 6 7c0 2 1 3 2 4s2 2 2 4c0 2 1 3 2 3s2-1 2-3c0-2 1-3 2-4s2-2 2-4c0-2.5-2.5-5-6-5z"/>
+                        </svg>
+                    </div>
+                    <div class="floating-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <div class="floating-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4.5 12.5l3 3 4-4 5 5"/><path d="M19 5h-4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to Explore</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- WHAT ARE TEETH -->
+    <section class="section teeth-section" id="teeth">
+        <div class="section-header">
+            <div class="section-label">Dental Anatomy</div>
+            <h2 class="section-title">What Are Teeth?</h2>
+            <p class="section-desc">Understanding the structure and function of teeth is essential for maintaining good oral health, especially in rural communities where awareness is limited.</p>
+        </div>
+
+        <div class="tooth-anatomy-grid">
+            <div class="tooth-infographic">
+                <svg class="tooth-svg" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="enamel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                        <linearGradient id="dentin" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fff8e1"/><stop offset="100%" style="stop-color:#ffe0b2"/></linearGradient>
+                        <linearGradient id="pulp" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#ef9a9a"/></linearGradient>
+                        <linearGradient id="root" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#e0f7f7"/><stop offset="100%" style="stop-color:#b2ebf2"/></linearGradient>
+                        <linearGradient id="gum" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#ef9a9a"/></linearGradient>
+                        <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="rgba(0,0,0,0.12)"/></filter>
+                        <filter id="glow"><feGaussianBlur stdDeviation="4" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    </defs>
+
+                    <!-- Background gum -->
+                    <path d="M50 350 Q250 280 450 350 Q450 450 250 450 Q50 450 50 350" fill="url(#gum)" opacity="0.6" filter="url(#shadow)"/>
+                    <path d="M80 360 Q250 300 420 360" fill="none" stroke="#e57373" stroke-width="2" opacity="0.5"/>
+
+                    <!-- Root bone -->
+                    <path d="M150 420 Q250 380 350 420 Q400 500 250 550 Q100 500 150 420" fill="url(#root)" opacity="0.7" filter="url(#shadow)"/>
+                    <text x="250" y="510" text-anchor="middle" font-family="Inter" font-size="14" font-weight="600" fill="var(--primary)" opacity="0.7">Jawbone</text>
+
+                    <!-- Full Tooth Shape -->
+                    <path d="M150 80 Q250 40 350 80 Q380 100 370 130 L390 250 Q400 290 380 330 L360 400 Q350 440 330 480 Q300 520 250 540 Q200 520 170 480 Q150 440 140 400 L120 330 Q100 290 110 250 L130 130 Q120 100 150 80" fill="url(#enamel)" stroke="#bdcdd0" stroke-width="3" filter="url(#shadow)"/>
+
+                    <!-- Enamel Layer (Outer) -->
+                    <path d="M160 90 Q250 55 340 90 Q365 110 355 140 L372 250 Q380 285 365 320 L345 385 Q335 420 318 455 Q290 490 250 510 Q210 490 182 455 Q165 420 155 385 L135 320 Q120 285 128 250 L145 140 Q135 110 160 90" fill="url(#enamel)" stroke="#a0b4b8" stroke-width="2.5" opacity="0.95"/>
+
+                    <!-- Dentin Layer (Middle) -->
+                    <path d="M175 105 Q250 75 325 105 Q345 120 335 145 L350 245 Q355 275 342 305 L325 365 Q315 395 300 425 Q275 455 250 470 Q225 455 200 425 Q185 395 175 365 L158 305 Q145 275 150 245 L165 145 Q155 120 175 105" fill="url(#dentin)" stroke="#d7ccc8" stroke-width="2" opacity="0.9"/>
+
+                    <!-- Pulp Chamber (Inner) -->
+                    <path d="M195 125 Q250 100 305 125 Q320 135 312 155 L325 235 Q330 260 318 285 L305 335 Q298 358 285 380 Q268 405 250 415 Q232 405 215 380 Q202 358 195 335 L182 285 Q170 260 175 235 L188 155 Q180 135 195 125" fill="url(#pulp)" stroke="#e57373" stroke-width="2" opacity="0.85" filter="url(#glow)"/>
+
+                    <!-- Root Canal -->
+                    <path d="M240 415 Q250 450 250 480 Q250 510 250 530" fill="none" stroke="#e57373" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M260 415 Q250 450 250 480" fill="none" stroke="#e57373" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+                    <!-- Crown surface details -->
+                    <ellipse cx="250" cy="140" rx="60" ry="28" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.4"/>
+                    <ellipse cx="250" cy="190" rx="65" ry="32" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.4"/>
+                    <ellipse cx="250" cy="240" rx="55" ry="26" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.4"/>
+
+                    <!-- Cusp points -->
+                    <path d="M180 95 L190 70 L205 85" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M220 65 L235 50 L250 60" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M280 60 L295 50 L310 70" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M320 85 L335 70 L345 95" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.5"/>
+
+                    <!-- Nerve endings in pulp -->
+                    <circle cx="250" cy="200" r="3" fill="white" opacity="0.6"/>
+                    <circle cx="220" cy="220" r="2.5" fill="white" opacity="0.5"/>
+                    <circle cx="280" cy="215" r="2.5" fill="white" opacity="0.5"/>
+                    <circle cx="240" cy="250" r="2" fill="white" opacity="0.4"/>
+                    <circle cx="265" cy="260" r="2" fill="white" opacity="0.4"/>
+                    <circle cx="250" cy="280" r="2.5" fill="white" opacity="0.5"/>
+                    <circle cx="230" cy="310" r="2" fill="white" opacity="0.4"/>
+                    <circle cx="270" cy="305" r="2" fill="white" opacity="0.4"/>
+                    <circle cx="250" cy="340" r="3" fill="white" opacity="0.6"/>
+                    <circle cx="250" cy="370" r="2.5" fill="white" opacity="0.5"/>
+
+                    <!-- Blood vessels in pulp -->
+                    <path d="M250 180 Q260 220 250 260 Q240 300 250 340" fill="none" stroke="#c62828" stroke-width="1.5" opacity="0.3" stroke-linecap="round"/>
+                    <path d="M250 180 Q230 210 250 240 Q270 280 250 320" fill="none" stroke="#c62828" stroke-width="1.5" opacity="0.3" stroke-linecap="round"/>
+                    <path d="M250 180 Q270 200 250 230 Q230 260 250 300" fill="none" stroke="#c62828" stroke-width="1.5" opacity="0.3" stroke-linecap="round"/>
+                </svg>
+
+                <div class="anatomy-label" style="top: 8%; left: -8%;">
+                    Enamel
+                    <div class="label-desc">Hardest substance in body</div>
+                </div>
+                <div class="anatomy-label" style="top: 30%; right: -12%;">
+                    Dentin
+                    <div class="label-desc">Yellowish inner layer</div>
+                </div>
+                <div class="anatomy-label" style="top: 55%; left: -12%;">
+                    Pulp
+                    <div class="label-desc">Contains nerves & vessels</div>
+                </div>
+                <div class="anatomy-label" style="bottom: 12%; right: -8%;">
+                    Root Canal
+                    <div class="label-desc">Connects to jawbone</div>
+                </div>
+            </div>
+
+            <div class="tooth-info">
+                <h3>The Anatomy of a Tooth</h3>
+                <p>Teeth are complex structures made of multiple layers, each serving a specific function. The hard outer layer called <strong>enamel</strong> protects the tooth, while the inner <strong>pulp</strong> contains blood vessels and nerves.</p>
+                <p>Adults typically have <strong>32 permanent teeth</strong> - incisors, canines, premolars, and molars. Each type plays a unique role in chewing, speaking, and maintaining facial structure.</p>
+                <div class="did-you-know">
+                    <h4>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:6px;">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+                        </svg>
+                        Did You Know?
+                    </h4>
+                    <p>Tooth enamel is the <strong>hardest substance</strong> in the human body, even harder than bone. However, it <strong>cannot regenerate</strong> once damaged, making prevention crucial in rural areas where advanced dental care may be limited.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tooth-facts">
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <h3>Lifetime Investment</h3>
+                <p>With proper care, permanent teeth can last a lifetime. However, in rural India, limited access to dental care often leads to early tooth loss.</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C8.5 2 6 4.5 6 7c0 2 1 3 2 4s2 2 2 4c0 2 1 3 2 3s2-1 2-3c0-2 1-3 2-4s2-2 2-4c0-2.5-2.5-5-6-5z"/>
+                    </svg>
+                </div>
+                <h3>32 Warriors</h3>
+                <p>Adults have 32 permanent teeth designed for different functions - cutting, tearing, grinding, and chewing food efficiently.</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3>First Line of Defense</h3>
+                <p>Teeth are the first part of the digestive system. Healthy teeth ensure proper nutrition by enabling efficient food breakdown.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFECTIONS -->
+    <section class="section" id="infections">
+        <div class="section-header">
+            <div class="section-label">Common Problems</div>
+            <h2 class="section-title">Teeth Infections</h2>
+            <p class="section-desc">Dental infections are prevalent in rural India due to limited awareness, poor hygiene practices, and lack of regular dental checkups.</p>
+        </div>
+
+        <div class="infections-grid">
+            <div class="infection-card">
+                <div class="infection-visual">
+                    <div class="severity-dot mild"></div>
+                    <svg viewBox="0 0 160 160">
+                        <defs>
+                            <linearGradient id="gumG1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#ef9a9a"/></linearGradient>
+                            <linearGradient id="toothG1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                        </defs>
+                        <!-- Gum -->
+                        <path d="M20 120 Q80 80 140 120 Q140 150 80 150 Q20 150 20 120" fill="url(#gumG1)" opacity="0.6"/>
+                        <!-- Tooth -->
+                        <path d="M60 40 Q80 30 100 40 Q105 45 102 55 L108 100 Q110 115 100 125 Q95 130 90 125 L85 100 Q80 110 75 125 Q70 130 65 125 Q55 115 58 100 L52 55 Q50 45 60 40" fill="url(#toothG1)" stroke="#00838f" stroke-width="2" filter="url(#shadow)"/>
+                        <!-- Gum inflammation -->
+                        <ellipse cx="80" cy="105" rx="22" ry="8" fill="#ffcdd2" stroke="#e57373" stroke-width="2" opacity="0.8"/>
+                        <ellipse cx="80" cy="105" rx="15" ry="5" fill="#ffcdd2" opacity="0.6"/>
+                        <!-- Bacteria -->
+                        <circle cx="45" cy="80" r="5" fill="#e57373" opacity="0.5"/>
+                        <circle cx="115" cy="75" r="4" fill="#e57373" opacity="0.4"/>
+                        <circle cx="55" cy="60" r="3" fill="#e57373" opacity="0.3"/>
+                        <circle cx="105" cy="55" r="4" fill="#e57373" opacity="0.4"/>
+                        <!-- Red dots on gum -->
+                        <circle cx="70" cy="95" r="2" fill="#c62828" opacity="0.6"/>
+                        <circle cx="90" cy="98" r="2" fill="#c62828" opacity="0.6"/>
+                        <circle cx="60" cy="105" r="1.5" fill="#c62828" opacity="0.5"/>
+                        <circle cx="100" cy="102" r="1.5" fill="#c62828" opacity="0.5"/>
+                        <!-- Label -->
+                        <text x="80" y="145" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#e57373">MILD</text>
+                    </svg>
+                </div>
+                <div class="infection-content">
+                    <h3>Gingivitis</h3>
+                    <p>Inflammation of the gums caused by bacterial plaque buildup. The earliest stage of gum disease.</p>
+                    <div class="infection-tags">
+                        <span class="tag">Red Gums</span>
+                        <span class="tag">Swelling</span>
+                        <span class="tag">Bleeding</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infection-card">
+                <div class="infection-visual">
+                    <div class="severity-dot moderate"></div>
+                    <svg viewBox="0 0 160 160">
+                        <defs>
+                            <linearGradient id="gumG2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#ef9a9a"/></linearGradient>
+                            <linearGradient id="toothG2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                        </defs>
+                        <!-- Gum receding -->
+                        <path d="M20 125 Q80 100 140 125 Q140 150 80 150 Q20 150 20 125" fill="url(#gumG2)" opacity="0.7"/>
+                        <path d="M35 120 Q80 95 125 120" fill="none" stroke="#e57373" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Tooth with gap -->
+                        <path d="M60 35 Q80 25 100 35 Q105 40 102 50 L108 95 Q110 110 100 120 Q95 125 90 120 L85 95 Q80 105 75 120 Q70 125 65 120 Q55 110 58 95 L52 50 Q50 40 60 35" fill="url(#toothG2)" stroke="#00838f" stroke-width="2"/>
+                        <!-- Bone loss -->
+                        <path d="M45 130 Q80 115 115 130" fill="none" stroke="#e57373" stroke-width="2" stroke-dasharray="5,3"/>
+                        <!-- Pus/abscess indicators -->
+                        <circle cx="55" cy="100" r="4" fill="#ffcdd2" stroke="#e57373" stroke-width="1.5"/>
+                        <circle cx="105" cy="98" r="4" fill="#ffcdd2" stroke="#e57373" stroke-width="1.5"/>
+                        <!-- Bacteria -->
+                        <circle cx="40" cy="70" r="6" fill="#e57373" opacity="0.5"/>
+                        <circle cx="120" cy="65" r="5" fill="#e57373" opacity="0.4"/>
+                        <circle cx="50" cy="50" r="4" fill="#e57373" opacity="0.3"/>
+                        <circle cx="110" cy="45" r="5" fill="#e57373" opacity="0.4"/>
+                        <circle cx="80" cy="40" r="3" fill="#e57373" opacity="0.3"/>
+                        <!-- Label -->
+                        <text x="80" y="145" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#f9a825">MODERATE</text>
+                    </svg>
+                </div>
+                <div class="infection-content">
+                    <h3>Periodontitis</h3>
+                    <p>Advanced gum disease that damages the soft tissue and destroys bone supporting teeth. Common in adults over 30.</p>
+                    <div class="infection-tags">
+                        <span class="tag">Receding Gums</span>
+                        <span class="tag">Loose Teeth</span>
+                        <span class="tag">Bad Breath</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infection-card">
+                <div class="infection-visual">
+                    <div class="severity-dot severe"></div>
+                    <svg viewBox="0 0 160 160">
+                        <defs>
+                            <linearGradient id="gumG3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#ef9a9a"/></linearGradient>
+                            <linearGradient id="toothG3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                            <linearGradient id="abscessGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#e57373"/></linearGradient>
+                        </defs>
+                        <!-- Gum -->
+                        <path d="M20 125 Q80 90 140 125 Q140 150 80 150 Q20 150 20 125" fill="url(#gumG3)" opacity="0.8"/>
+                        <path d="M25 120 Q80 85 135 120" fill="none" stroke="#e57373" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Swollen area -->
+                        <ellipse cx="80" cy="100" rx="35" ry="18" fill="url(#abscessGrad)" opacity="0.6" filter="url(#glow)"/>
+                        <ellipse cx="80" cy="100" rx="25" ry="12" fill="#ffcdd2" opacity="0.7"/>
+                        <!-- Pus bubbles -->
+                        <circle cx="70" cy="95" r="5" fill="white" opacity="0.8"/>
+                        <circle cx="85" cy="92" r="4" fill="white" opacity="0.7"/>
+                        <circle cx="78" cy="105" r="3" fill="white" opacity="0.6"/>
+                        <circle cx="92" cy="98" r="3.5" fill="white" opacity="0.7"/>
+                        <circle cx="65" cy="100" r="3" fill="white" opacity="0.6"/>
+                        <!-- Tooth with crack -->
+                        <path d="M60 30 Q80 20 100 30 Q105 35 102 45 L108 85 Q110 100 100 110 Q95 115 90 110 L85 85 Q80 95 75 110 Q70 115 65 110 Q55 100 58 85 L52 45 Q50 35 60 30" fill="url(#toothG3)" stroke="#00838f" stroke-width="2"/>
+                        <path d="M75 40 L78 65 L73 90" fill="none" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M85 45 L82 70 L87 95" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Bacteria swarm -->
+                        <circle cx="35" cy="60" r="7" fill="#e57373" opacity="0.5"/>
+                        <circle cx="125" cy="55" r="6" fill="#e57373" opacity="0.5"/>
+                        <circle cx="45" cy="40" r="5" fill="#e57373" opacity="0.4"/>
+                        <circle cx="115" cy="35" r="5" fill="#e57373" opacity="0.4"/>
+                        <circle cx="80" cy="25" r="4" fill="#e57373" opacity="0.3"/>
+                        <!-- Label -->
+                        <text x="80" y="145" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#c62828">SEVERE</text>
+                    </svg>
+                </div>
+                <div class="infection-content">
+                    <h3>Dental Abscess</h3>
+                    <p>Pocket of pus caused by bacterial infection. Can occur at the root tip or beside a tooth. Requires immediate attention.</p>
+                    <div class="infection-tags">
+                        <span class="tag">Severe Pain</span>
+                        <span class="tag">Fever</span>
+                        <span class="tag">Swelling</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infection-card">
+                <div class="infection-visual">
+                    <div class="severity-dot moderate"></div>
+                    <svg viewBox="0 0 160 160">
+                        <defs>
+                            <linearGradient id="gumG4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#ef9a9a"/></linearGradient>
+                            <linearGradient id="toothG4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                            <linearGradient id="pulpG4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#ef9a9a"/></linearGradient>
+                        </defs>
+                        <!-- Gum -->
+                        <path d="M20 120 Q80 85 140 120 Q140 150 80 150 Q20 150 20 120" fill="url(#gumG4)" opacity="0.6"/>
+                        <!-- Tooth with deep cavity -->
+                        <path d="M60 35 Q80 25 100 35 Q105 40 102 50 L108 95 Q110 110 100 120 Q95 125 90 120 L85 95 Q80 105 75 120 Q70 125 65 120 Q55 110 58 95 L52 50 Q50 40 60 35" fill="url(#toothG4)" stroke="#00838f" stroke-width="2"/>
+                        <!-- Cavity reaching pulp -->
+                        <path d="M68 55 Q80 48 92 55 Q98 65 94 75 Q90 85 80 88 Q70 85 66 75 Q62 65 68 55" fill="#ffcc80" stroke="#fb8c00" stroke-width="2"/>
+                        <path d="M72 60 Q80 55 88 60 Q92 68 88 74 Q84 80 80 82 Q76 80 72 74 Q68 68 72 60" fill="url(#pulpG4)" stroke="#e57373" stroke-width="1.5" opacity="0.8"/>
+                        <!-- Inflammation rays -->
+                        <path d="M50 60 L40 50" stroke="#e57373" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M48 75 L35 72" stroke="#e57373" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M52 90 L38 95" stroke="#e57373" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M110 60 L120 50" stroke="#e57373" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M112 75 L125 72" stroke="#e57373" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M108 90 L122 95" stroke="#e57373" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <!-- Bacteria -->
+                        <circle cx="40" cy="65" r="5" fill="#e57373" opacity="0.4"/>
+                        <circle cx="120" cy="60" r="5" fill="#e57373" opacity="0.4"/>
+                        <circle cx="50" cy="45" r="4" fill="#e57373" opacity="0.3"/>
+                        <circle cx="110" cy="40" r="4" fill="#e57373" opacity="0.3"/>
+                        <!-- Label -->
+                        <text x="80" y="145" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#f9a825">MODERATE</text>
+                    </svg>
+                </div>
+                <div class="infection-content">
+                    <h3>Pulpitis</h3>
+                    <p>Inflammation of the dental pulp inside the tooth. Usually caused by deep cavities or trauma to the tooth.</p>
+                    <div class="infection-tags">
+                        <span class="tag">Toothache</span>
+                        <span class="tag">Sensitivity</span>
+                        <span class="tag">Pain at Night</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAVITIES -->
+    <section class="section cavities-section" id="cavities">
+        <div class="section-header">
+            <div class="section-label">Tooth Decay</div>
+            <h2 class="section-title">Cavities: Mild to Severe</h2>
+            <p class="section-desc">Dental caries progress through distinct stages. Early detection in rural areas can prevent tooth loss and expensive treatments.</p>
+        </div>
+
+        <div class="cavity-timeline">
+            <div class="cavity-stage">
+                <div class="cavity-stage-header">
+                    <h3>Stage 1</h3>
+                    <p>Initial Demineralization</p>
+                </div>
+                <div class="cavity-visual">
+                    <svg viewBox="0 0 200 220">
+                        <defs>
+                            <linearGradient id="toothS1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                        </defs>
+                        <!-- Healthy tooth with white spot -->
+                        <path d="M70 30 Q70 15 100 10 Q130 15 130 30 L140 100 Q145 120 135 135 L128 155 Q125 170 120 185 L118 200 Q115 210 100 215 Q85 210 82 200 L80 185 Q75 170 72 155 L65 135 Q55 120 60 100 Z" fill="url(#toothS1)" stroke="#bdcdd0" stroke-width="2.5"/>
+                        <!-- White spot lesion -->
+                        <ellipse cx="100" cy="60" rx="25" ry="18" fill="#fff8e1" stroke="#ffe0b2" stroke-width="2.5" opacity="0.9"/>
+                        <ellipse cx="100" cy="60" rx="18" ry="12" fill="#fff8e1" stroke="none" opacity="0.6"/>
+                        <ellipse cx="100" cy="60" rx="10" ry="6" fill="white" opacity="0.7"/>
+                        <!-- Enamel surface -->
+                        <path d="M75 40 Q100 30 125 40" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.4"/>
+                        <path d="M70 55 Q100 45 130 55" fill="none" stroke="#a0b4b8" stroke-width="1.5" opacity="0.4"/>
+                        <!-- Label -->
+                        <text x="100" y="195" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#43a047">White Spot</text>
+                        <!-- Arrow showing decay start -->
+                        <path d="M145 50 L155 40 L155 60" fill="none" stroke="#43a047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+                        <text x="162" y="55" font-family="Inter" font-size="10" fill="#43a047" font-weight="600">START</text>
+                    </svg>
+                </div>
+                <div class="cavity-info">
+                    <p>First sign of decay - a chalky white spot on enamel. <strong>Reversible</strong> with fluoride treatment and improved oral hygiene.</p>
+                    <div class="treatment-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        Fluoride + Sealants
+                    </div>
+                </div>
+            </div>
+
+            <div class="cavity-stage">
+                <div class="cavity-stage-header">
+                    <h3>Stage 2</h3>
+                    <p>Enamel Decay</p>
+                </div>
+                <div class="cavity-visual">
+                    <svg viewBox="0 0 200 220">
+                        <defs>
+                            <linearGradient id="toothS2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                        </defs>
+                        <!-- Tooth with enamel cavity -->
+                        <path d="M70 30 Q70 15 100 10 Q130 15 130 30 L140 100 Q145 120 135 135 L128 155 Q125 170 120 185 L118 200 Q115 210 100 215 Q85 210 82 200 L80 185 Q75 170 72 155 L65 135 Q55 120 60 100 Z" fill="url(#toothS2)" stroke="#bdcdd0" stroke-width="2.5"/>
+                        <!-- Enamel cavity -->
+                        <path d="M82 50 Q100 40 118 50 Q125 65 120 80 Q115 95 100 100 Q85 95 80 80 Q75 65 82 50" fill="#ffe0b2" stroke="#ffa726" stroke-width="2.5"/>
+                        <path d="M88 58 Q100 52 112 58 Q116 68 112 78 Q108 86 100 90 Q92 86 88 78 Q84 68 88 58" fill="#ffcc80" stroke="none"/>
+                        <!-- Depth lines -->
+                        <path d="M90 62 Q100 57 110 62" fill="none" stroke="#fb8c00" stroke-width="1.5" opacity="0.5"/>
+                        <path d="M92 72 Q100 67 108 72" fill="none" stroke="#fb8c00" stroke-width="1.5" opacity="0.5"/>
+                        <!-- Surface cracks -->
+                        <path d="M75 35 L80 45" fill="none" stroke="#fb8c00" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M125 35 L120 45" fill="none" stroke="#fb8c00" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                        <!-- Label -->
+                        <text x="100" y="195" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#fb8c00">Enamel Breach</text>
+                    </svg>
+                </div>
+                <div class="cavity-info">
+                    <p>Decay breaks through enamel. Visible brown spot. Requires <strong>filling</strong> to prevent further damage to dentin.</p>
+                    <div class="treatment-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        Dental Filling
+                    </div>
+                </div>
+            </div>
+
+            <div class="cavity-stage">
+                <div class="cavity-stage-header">
+                    <h3>Stage 3</h3>
+                    <p>Dentin Decay</p>
+                </div>
+                <div class="cavity-visual">
+                    <svg viewBox="0 0 200 220">
+                        <defs>
+                            <linearGradient id="toothS3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                            <linearGradient id="dentinS3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffe0b2"/><stop offset="100%" style="stop-color:#ffcc80"/></linearGradient>
+                        </defs>
+                        <!-- Tooth with deep cavity -->
+                        <path d="M70 30 Q70 15 100 10 Q130 15 130 30 L140 100 Q145 120 135 135 L128 155 Q125 170 120 185 L118 200 Q115 210 100 215 Q85 210 82 200 L80 185 Q75 170 72 155 L65 135 Q55 120 60 100 Z" fill="url(#toothS3)" stroke="#bdcdd0" stroke-width="2.5"/>
+                        <!-- Deep cavity reaching dentin -->
+                        <path d="M78 45 Q100 35 122 45 Q132 70 128 95 Q123 120 100 128 Q77 120 72 95 Q68 70 78 45" fill="url(#dentinS3)" stroke="#fb8c00" stroke-width="2.5"/>
+                        <path d="M85 55 Q100 48 115 55 Q122 72 118 88 Q114 104 100 110 Q86 104 82 88 Q78 72 85 55" fill="#ffcc80" stroke="none"/>
+                        <!-- Pain sparks -->
+                        <path d="M140 60 L150 50" stroke="#e53935" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M140 75 L155 75" stroke="#e53935" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M140 90 L150 100" stroke="#e53935" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M60 60 L50 50" stroke="#e53935" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M60 75 L45 75" stroke="#e53935" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M60 90 L50 100" stroke="#e53935" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <!-- Label -->
+                        <text x="100" y="195" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#e53935">Dentin Damage</text>
+                    </svg>
+                </div>
+                <div class="cavity-info">
+                    <p>Cavity spreads to dentin. Causes <strong>sensitivity</strong> to hot/cold. Larger filling required. May need protective base.</p>
+                    <div class="treatment-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        Large Filling / Inlay
+                    </div>
+                </div>
+            </div>
+
+            <div class="cavity-stage">
+                <div class="cavity-stage-header">
+                    <h3>Stage 4</h3>
+                    <p>Pulp Infection</p>
+                </div>
+                <div class="cavity-visual">
+                    <svg viewBox="0 0 200 220">
+                        <defs>
+                            <linearGradient id="toothS4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="100%" style="stop-color:#f5f9f9"/></linearGradient>
+                            <linearGradient id="pulpS4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffcdd2"/><stop offset="100%" style="stop-color:#ef9a9a"/></linearGradient>
+                        </defs>
+                        <!-- Tooth with massive cavity -->
+                        <path d="M70 30 Q70 15 100 10 Q130 15 130 30 L140 100 Q145 120 135 135 L128 155 Q125 170 120 185 L118 200 Q115 210 100 215 Q85 210 82 200 L80 185 Q75 170 72 155 L65 135 Q55 120 60 100 Z" fill="url(#toothS4)" stroke="#bdcdd0" stroke-width="2.5"/>
+                        <!-- Massive cavity -->
+                        <path d="M75 40 Q100 30 125 40 Q140 70 135 105 Q130 140 100 150 Q70 140 65 105 Q60 70 75 40" fill="#ffcc80" stroke="#e65100" stroke-width="2.5"/>
+                        <path d="M82 50 Q100 42 118 50 Q130 72 126 95 Q122 118 100 128 Q78 118 74 95 Q70 72 82 50" fill="url(#pulpS4)" stroke="#e57373" stroke-width="2" opacity="0.85"/>
+                        <!-- Root abscess -->
+                        <circle cx="100" cy="230" r="10" fill="#ffcdd2" stroke="#e57373" stroke-width="2" opacity="0.8"/>
+                        <circle cx="82" cy="225" r="6" fill="#ffcdd2" stroke="#e57373" stroke-width="1.5" opacity="0.7"/>
+                        <circle cx="118" cy="222" r="5" fill="#ffcdd2" stroke="#e57373" stroke-width="1.5" opacity="0.7"/>
+                        <!-- Infection spread lines -->
+                        <path d="M65 115 Q50 130 55 150" fill="none" stroke="#e57373" stroke-width="2" stroke-dasharray="4,2" opacity="0.6"/>
+                        <path d="M135 115 Q150 130 145 150" fill="none" stroke="#e57373" stroke-width="2" stroke-dasharray="4,2" opacity="0.6"/>
+                        <!-- Pain indicators -->
+                        <path d="M55 50 L40 35" stroke="#e53935" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M145 50 L160 35" stroke="#e53935" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M100 20 L100 5" stroke="#e53935" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                        <!-- Label -->
+                        <text x="100" y="195" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#8e24aa">Root Infection</text>
+                    </svg>
+                </div>
+                <div class="cavity-info">
+                    <p>Infection reaches pulp. <strong>Severe pain</strong>, swelling, possible abscess. Root canal or extraction needed.</p>
+                    <div class="treatment-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        Root Canal / Extraction
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCEDURES -->
+    <section class="section" id="procedures">
+        <div class="section-header">
+            <div class="section-label">Treatments</div>
+            <h2 class="section-title">Dental Procedures</h2>
+            <p class="section-desc">Click on any procedure to learn about the treatment process and schedule an appointment with Dr. Beenu Singh.</p>
+        </div>
+
+        <div class="procedures-grid">
+            <div class="procedure-box" onclick="openModal('extraction')">
+                <div class="procedure-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C8.5 2 6 4.5 6 7c0 2 1 3 2 4s2 2 2 4c0 2 1 3 2 3s2-1 2-3c0-2 1-3 2-4s2-2 2-4c0-2.5-2.5-5-6-5z"/>
+                        <path d="M8 10l8 8M16 10l-8 8"/>
+                    </svg>
+                </div>
+                <h3>Tooth Extraction</h3>
+                <p>Removal of damaged, infected, or impacted teeth that cannot be saved through other treatments.</p>
+                <div class="procedure-cta">
+                    View Details
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="procedure-box" onclick="openModal('rootcanal')">
+                <div class="procedure-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C8.5 2 6 4.5 6 7c0 2 1 3 2 4s2 2 2 4c0 2 1 3 2 3s2-1 2-3c0-2 1-3 2-4s2-2 2-4c0-2.5-2.5-5-6-5z"/>
+                        <path d="M12 15v7"/>
+                        <circle cx="12" cy="22" r="1"/>
+                    </svg>
+                </div>
+                <h3>Root Canal Treatment</h3>
+                <p>Removal of infected pulp, cleaning of root canals, and sealing to save a severely decayed tooth.</p>
+                <div class="procedure-cta">
+                    View Details
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="procedure-box" onclick="openModal('filling')">
+                <div class="procedure-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C8.5 2 6 4.5 6 7c0 2 1 3 2 4s2 2 2 4c0 2 1 3 2 3s2-1 2-3c0-2 1-3 2-4s2-2 2-4c0-2.5-2.5-5-6-5z"/>
+                        <rect x="10" y="28" width="8" height="8" rx="2"/>
+                    </svg>
+                </div>
+                <h3>Dental Filling</h3>
+                <p>Restoration of cavities using composite or amalgam materials to prevent further decay and restore function.</p>
+                <div class="procedure-cta">
+                    View Details
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="procedure-box" onclick="openModal('scaling')">
+                <div class="procedure-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C8.5 2 6 4.5 6 7c0 2 1 3 2 4s2 2 2 4c0 2 1 3 2 3s2-1 2-3c0-2 1-3 2-4s2-2 2-4c0-2.5-2.5-5-6-5z"/>
+                        <path d="M15 12l-3 3-3-3"/>
+                        <path d="M12 15v5"/>
+                    </svg>
+                </div>
+                <h3>Scaling & Cleaning</h3>
+                <p>Professional removal of plaque, tartar, and stains to prevent gum disease and maintain oral hygiene.</p>
+                <div class="procedure-cta">
+                    View Details
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="procedure-box" onclick="openModal('abscess')">
+                <div class="procedure-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </div>
+                <h3>Abscess Drainage</h3>
+                <p>Surgical drainage of pus-filled pockets and antibiotic treatment to control severe bacterial infections.</p>
+                <div class="procedure-cta">
+                    View Details
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="procedure-box" onclick="openModal('denture')">
+                <div class="procedure-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 14c0-2 1-4 3-4s3 2 3 4-1 4-3 4-3-2-3-4z"/>
+                        <path d="M14 14c0-2 1-4 3-4s3 2 3 4-1 4-3 4-3-2-3-4z"/>
+                        <path d="M4 14h10"/>
+                        <path d="M4 18h10"/>
+                    </svg>
+                </div>
+                <h3>Denture & Prosthetics</h3>
+                <p>Removable and fixed artificial teeth replacement for patients who have lost multiple teeth due to age or disease.</p>
+                <div class="procedure-cta">
+                    View Details
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <h2>Dr. Beenu Singh</h2>
+        <p>Dental Surgeon & Medical Officer | CHC Bilariyaganj</p>
+        <div class="footer-contact">
+            <div class="footer-contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                CHC Bilariyaganj
+            </div>
+            <div class="footer-contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+                Mon-Sat: 9AM - 4PM
+            </div>
+            <div class="footer-contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                By Appointment
+            </div>
+        </div>
+        <p class="footer-copyright">© 2026 Dr. Beenu Singh. Dedicated to rural dental health in India.</p>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Procedure Details</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const procedureData = {
+            extraction: {
+                title: "Tooth Extraction",
+                description: "Tooth extraction is the removal of a tooth from its socket in the bone. It's typically necessary when a tooth is too damaged to be repaired with a filling or crown, or when there's severe infection that cannot be resolved with root canal treatment.",
+                steps: [
+                    { title: "Examination & X-Ray", desc: "Dr. Singh will examine the tooth and take an X-ray to understand the root structure and surrounding bone." },
+                    { title: "Local Anesthesia", desc: "The area around the tooth is numbed with local anesthesia to ensure a painless procedure." },
+                    { title: "Tooth Removal", desc: "The tooth is carefully loosened and removed. For impacted teeth, a small incision may be needed." },
+                    { title: "Aftercare", desc: "Gauze is placed to control bleeding. Instructions are given for home care and recovery." }
+                ],
+                duration: "30-60 min",
+                recovery: "3-7 days",
+                cost: "Affordable at CHC"
+            },
+            rootcanal: {
+                title: "Root Canal Treatment",
+                description: "Root canal treatment saves a severely infected or decayed tooth by removing the damaged pulp, cleaning the canals, and sealing the tooth. It prevents the need for extraction and preserves natural tooth function.",
+                steps: [
+                    { title: "Diagnosis", desc: "X-rays and clinical examination confirm the infection extent and root canal structure." },
+                    { title: "Access Opening", desc: "An opening is made in the crown to access the infected pulp chamber." },
+                    { title: "Pulp Removal & Cleaning", desc: "Infected pulp is removed, and canals are cleaned, shaped, and disinfected." },
+                    { title: "Filling & Sealing", desc: "Canals are filled with gutta-percha and sealed. A crown may be placed later." }
+                ],
+                duration: "1-3 sittings",
+                recovery: "2-3 days",
+                cost: "Subsidized at CHC"
+            },
+            filling: {
+                title: "Dental Filling",
+                description: "Dental fillings restore teeth damaged by decay back to their normal shape and function. Dr. Singh removes the decayed material, cleans the cavity, and fills it with a suitable material like composite resin or amalgam.",
+                steps: [
+                    { title: "Decay Removal", desc: "The decayed portion of the tooth is removed using a dental drill or hand instruments." },
+                    { title: "Cavity Preparation", desc: "The cavity is shaped to hold the filling material securely." },
+                    { title: "Filling Placement", desc: "The filling material is placed in layers and shaped to match the natural tooth contour." },
+                    { title: "Polishing & Bite Check", desc: "The filling is polished and your bite is checked for comfort." }
+                ],
+                duration: "20-45 min",
+                recovery: "Immediate",
+                cost: "Minimal cost at CHC"
+            },
+            scaling: {
+                title: "Scaling & Cleaning",
+                description: "Professional scaling removes plaque, tartar (calculus), and stains from teeth surfaces and below the gumline. This preventive procedure is essential for maintaining gum health and preventing periodontal disease.",
+                steps: [
+                    { title: "Oral Examination", desc: "Initial assessment of gum health and tartar buildup severity." },
+                    { title: "Ultrasonic Scaling", desc: "Ultrasonic instruments remove tartar and plaque from tooth surfaces and gum pockets." },
+                    { title: "Polishing", desc: "Teeth are polished to remove surface stains and smooth enamel." },
+                    { title: "Fluoride Treatment", desc: "Optional fluoride application to strengthen enamel and prevent decay." }
+                ],
+                duration: "45-60 min",
+                recovery: "Immediate",
+                cost: "Free/Subsidized at CHC"
+            },
+            abscess: {
+                title: "Abscess Drainage",
+                description: "Dental abscess drainage is an emergency procedure to relieve pain and remove infection from a pus-filled swelling. It may be followed by root canal treatment or extraction depending on the tooth's condition.",
+                steps: [
+                    { title: "Emergency Assessment", desc: "Immediate evaluation of swelling, pain level, and infection spread." },
+                    { title: "Incision & Drainage", desc: "A small incision is made to drain the pus and relieve pressure." },
+                    { title: "Irrigation & Cleaning", desc: "The area is thoroughly cleaned with saline or antiseptic solution." },
+                    { title: "Antibiotics & Follow-up", desc: "Antibiotics are prescribed and a follow-up appointment is scheduled for definitive treatment." }
+                ],
+                duration: "30-45 min",
+                recovery: "2-5 days",
+                cost: "Emergency treatment available"
+            },
+            denture: {
+                title: "Denture & Prosthetics",
+                description: "Dentures replace missing teeth and surrounding tissues. Complete dentures replace all teeth, while partial dentures replace some teeth. Dr. Singh provides affordable denture solutions for rural patients.",
+                steps: [
+                    { title: "Impression Taking", desc: "Molds of your gums and remaining teeth are taken for custom fabrication." },
+                    { title: "Wax Try-in", desc: "A wax model is tried to check fit, bite, and appearance before final processing." },
+                    { title: "Denture Fitting", desc: "The final denture is fitted and adjusted for comfort and function." },
+                    { title: "Follow-up Adjustments", desc: "Follow-up visits ensure proper fit and address any sore spots." }
+                ],
+                duration: "3-5 appointments",
+                recovery: "1-2 weeks adaptation",
+                cost: "Subsidized rates available"
+            }
+        };
+
+        function openModal(procedure) {
+            const data = procedureData[procedure];
+            const modal = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            title.textContent = data.title;
+
+            body.innerHTML = `
+                <div class="modal-section">
+                    <p>${data.description}</p>
+                </div>
+                <div class="modal-section">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        Procedure Steps
+                    </h3>
+                    <div class="modal-steps">
+                        ${data.steps.map((step, index) => `
+                            <div class="modal-step">
+                                <div class="step-number">${index + 1}</div>
+                                <div class="step-content">
+                                    <h4>${step.title}</h4>
+                                    <p>${step.desc}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="modal-meta">
+                    <div class="meta-card">
+                        <div class="meta-label">Duration</div>
+                        <div class="meta-value">${data.duration}</div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-label">Recovery</div>
+                        <div class="meta-value">${data.recovery}</div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-label">Cost</div>
+                        <div class="meta-value">${data.cost}</div>
+                    </div>
+                </div>
+                <div class="appointment-form-box">
+                    <h3>Schedule Appointment with Dr. Beenu Singh</h3>
+                    <form onsubmit="handleAppointment(event, '${data.title}')">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="Enter phone number" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Preferred Date</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Procedure</label>
+                                <input type="text" value="${data.title}" readonly style="background: var(--bg-cyan); font-weight: 600; color: var(--primary);">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Available Time Slots</label>
+                            <div class="timing-slots">
+                                <div class="timing-slot" onclick="selectSlot(this)">9:00 AM</div>
+                                <div class="timing-slot" onclick="selectSlot(this)">10:00 AM</div>
+                                <div class="timing-slot" onclick="selectSlot(this)">11:00 AM</div>
+                                <div class="timing-slot" onclick="selectSlot(this)">12:00 PM</div>
+                                <div class="timing-slot" onclick="selectSlot(this)">2:00 PM</div>
+                                <div class="timing-slot" onclick="selectSlot(this)">3:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label>Symptoms / Notes</label>
+                            <textarea placeholder="Describe your symptoms or any specific concerns..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Request Appointment</button>
+                    </form>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function selectSlot(el) {
+            document.querySelectorAll('.timing-slot').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function handleAppointment(e, procedure) {
+            e.preventDefault();
+            alert('Appointment request submitted for ' + procedure + '!\n\nDr. Beenu Singh will confirm your appointment shortly.\nPlease arrive 15 minutes before your scheduled time at CHC Bilariyaganj.');
+            closeModal();
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const icons = [
+                '<svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 7c0 2 1 3 2 4s2 2 2 4c0 2 1 3 2 3s2-1 2-3c0-2 1-3 2-4s2-2 2-4c0-2.5-2.5-5-6-5z" fill="currentColor"/></svg>',
+                '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+                '<svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+            ];
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.width = (30 + Math.random() * 40) + 'px';
+                p.style.height = p.style.width;
+                p.style.animationDuration = (20 + Math.random() * 25) + 's';
+                p.style.animationDelay = Math.random() * 15 + 's';
+                p.style.animation = `floatIcon ${20 + Math.random() * 25}s ease-in-out infinite`;
+                p.style.opacity = 0.08 + Math.random() * 0.08;
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from('.hero-badge', { opacity: 0, y: 30, duration: 1, delay: 0.3 });
+        gsap.from('.hero-title', { opacity: 0, y: 50, duration: 1, delay: 0.5 });
+        gsap.from('.hero-subtitle', { opacity: 0, y: 30, duration: 1, delay: 0.7 });
+        gsap.from('.hero-creds', { opacity: 0, y: 30, duration: 1, delay: 0.9 });
+        gsap.from('.hero-buttons', { opacity: 0, y: 30, duration: 1, delay: 1.1 });
+        gsap.from('.hero-image-inner', { opacity: 0, rotateY: -30, duration: 1.5, delay: 0.5 });
+
+        document.querySelectorAll('.section-header').forEach(h => {
+            gsap.from(h, { scrollTrigger: { trigger: h, start: 'top 80%', toggleActions: 'play none none reverse' }, opacity: 0, y: 40, duration: 0.8 });
+        });
+
+        gsap.from('.tooth-svg', { scrollTrigger: { trigger: '.tooth-anatomy-grid', start: 'top 70%', toggleActions: 'play none none reverse' }, opacity: 0, x: -60, rotateY: 15, duration: 1.2 });
+        gsap.from('.tooth-info', { scrollTrigger: { trigger: '.tooth-anatomy-grid', start: 'top 70%', toggleActions: 'play none none reverse' }, opacity: 0, x: 60, duration: 1.2 });
+        gsap.from('.fact-card', { scrollTrigger: { trigger: '.tooth-facts', start: 'top 80%', toggleActions: 'play none none reverse' }, opacity: 0, y: 50, stagger: 0.2, duration: 0.8 });
+        gsap.from('.infection-card', { scrollTrigger: { trigger: '.infections-grid', start: 'top 80%', toggleActions: 'play none none reverse' }, opacity: 0, y: 60, rotateX: 10, stagger: 0.15, duration: 0.8 });
+        gsap.from('.cavity-stage', { scrollTrigger: { trigger: '.cavity-timeline', start: 'top 80%', toggleActions: 'play none none reverse' }, opacity: 0, y: 80, scale: 0.9, stagger: 0.2, duration: 0.8 });
+        gsap.from('.procedure-box', { scrollTrigger: { trigger: '.procedures-grid', start: 'top 80%', toggleActions: 'play none none reverse' }, opacity: 0, y: 60, rotateY: -10, stagger: 0.15, duration: 0.8 });
+
+        // Parallax hero
+        gsap.to('.hero-image-inner', { scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }, y: 100, rotateY: 10, ease: 'none' });
+        gsap.to('.hero-text', { scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }, y: -50, ease: 'none' });
+
+        // Smooth scroll
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // 3D tilt on cards
+        document.querySelectorAll('.infection-card, .cavity-stage, .procedure-box, .fact-card').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const rx = (y - cy) / 15;
+                const ry = (cx - x) / 15;
+                gsap.to(this, { rotateX: rx, rotateY: ry, transformPerspective: 1000, duration: 0.4, ease: 'power2.out' });
+            });
+            card.addEventListener('mouseleave', function() {
+                gsap.to(this, { rotateX: 0, rotateY: 0, duration: 0.5, ease: 'power2.out' });
+            });
+        });
+
+        // Anatomy label hover
+        document.querySelectorAll('.anatomy-label').forEach(label => {
+            label.addEventListener('mouseenter', function() {
+                gsap.to(this, { scale: 1.08, duration: 0.3 });
+            });
+            label.addEventListener('mouseleave', function() {
+                gsap.to(this, { scale: 1, duration: 0.3 });
+            });
+        });
+    </script>
+</body>
+</html>
