@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. Beenu Singh - Dental Surgeon & Medical Officer</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <style>
@@ -33,7 +34,9 @@
             --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* 3D CLINIC BACKGROUND */
+        #clinic-canvas { position: absolute; inset: 0; z-index: 0; }
+
         html { scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-dark); overflow-x: hidden; line-height: 1.6; }
 
@@ -57,7 +60,7 @@
         .nav-links a:hover::after { width: 100%; }
 
         /* HERO */
-        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--bg-light); }
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: transparent; }
         .hero-grid-bg {
             position: absolute; inset: 0; z-index: 1;
             background-image: linear-gradient(rgba(0,96,100,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,96,100,0.03) 1px, transparent 1px);
@@ -288,6 +291,7 @@
 
     <!-- HERO -->
     <section class="hero" id="home">
+        <canvas id="clinic-canvas"></canvas>
         <div class="hero-grid-bg"></div>
         <div id="particles"></div>
         <div class="hero-content">
@@ -1411,5 +1415,6 @@
             });
         });
     </script>
+    <script src="3d-clinic.js"></script>
 </body>
 </html>
